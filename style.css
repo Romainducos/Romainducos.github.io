@@ -428,8 +428,18 @@ section {
 
 .skills-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+    grid-template-columns: repeat(6, 1fr);
     gap: 1.25rem;
+}
+
+.skills-grid .skill-card { grid-column: span 2; }
+.skills-grid .skill-card:nth-child(n+4) { grid-column: span 3; }
+
+@media (max-width: 960px) {
+    .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    .skills-grid .skill-card,
+    .skills-grid .skill-card:nth-child(n+4) { grid-column: auto; }
+    .skills-grid .skill-card:nth-child(5) { grid-column: 1 / -1; }
 }
 
 .skill-card {
@@ -457,6 +467,7 @@ section {
 .skill-card:nth-child(2)::before { background: linear-gradient(90deg, #10b981, #34d399); }
 .skill-card:nth-child(3)::before { background: linear-gradient(90deg, #f59e0b, #fcd34d); }
 .skill-card:nth-child(4)::before { background: linear-gradient(90deg, #8b5cf6, #c084fc); }
+.skill-card:nth-child(5)::before { background: linear-gradient(90deg, #06b6d4, #22d3ee); }
 
 .skill-card:hover {
     transform: translateY(-7px);
@@ -480,6 +491,7 @@ section {
 .skill-card:nth-child(2) .skill-icon { background: rgba(16, 185, 129, 0.12); color: #34d399; }
 .skill-card:nth-child(3) .skill-icon { background: rgba(245, 158, 11, 0.12); color: #fcd34d; }
 .skill-card:nth-child(4) .skill-icon { background: rgba(139, 92, 246, 0.12); color: #c084fc; }
+.skill-card:nth-child(5) .skill-icon { background: rgba(6, 182, 212, 0.12); color: #22d3ee; }
 
 .skill-icon svg {
     width: 26px;
@@ -514,6 +526,7 @@ section {
 .skill-card:nth-child(2) li::before { content: ''; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #34d399; flex-shrink: 0; }
 .skill-card:nth-child(3) li::before { content: ''; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #fcd34d; flex-shrink: 0; }
 .skill-card:nth-child(4) li::before { content: ''; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #c084fc; flex-shrink: 0; }
+.skill-card:nth-child(5) li::before { content: ''; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #22d3ee; flex-shrink: 0; }
 
 /* ════════════════════════════════════════════
    PROJECTS
@@ -810,6 +823,7 @@ section {
 .fade-in:nth-child(2) { transition-delay: 0.1s; }
 .fade-in:nth-child(3) { transition-delay: 0.2s; }
 .fade-in:nth-child(4) { transition-delay: 0.3s; }
+.fade-in:nth-child(5) { transition-delay: 0.4s; }
 
 /* ════════════════════════════════════════════
    ACTIVE NAV
@@ -918,6 +932,9 @@ section {
     .projects-grid {
         grid-template-columns: 1fr;
     }
+    .skills-grid .skill-card,
+    .skills-grid .skill-card:nth-child(n+4),
+    .skills-grid .skill-card:nth-child(5) { grid-column: auto; }
 
     .contact-content {
         grid-template-columns: 1fr;
