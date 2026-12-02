@@ -1,9 +1,13 @@
-const CACHE_NAME = 'portfolio-v8';
+const CACHE_NAME = 'portfolio-v9';
 const urlsToCache = [
   '/',
   '/index.html',
   '/style.css',
   '/script.js',
+  '/images/wishlist-480.png',
+  '/images/wishlist-960.png',
+  '/images/wishlist-480.webp',
+  '/images/wishlist-960.webp',
   '/images/photo-cv-320.jpg',
   '/images/photo-cv-480.jpg',
   '/images/photo-cv-320.webp',
